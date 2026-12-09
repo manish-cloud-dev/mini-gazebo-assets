@@ -21,11 +21,11 @@ func _ready() -> void:
 		_ros_bus.subscribe("/cmd_vel", _on_cmd_vel)
 
 func _on_cmd_vel(msg: Dictionary) -> void:
-	cmd_linear = clamp(float(msg.get("linear_x", 0.0)), -max_linear_speed, max_linear_speed)
-	cmd_angular = clamp(float(msg.get("angular_z", 0.0)), -max_angular_speed, max_angular_speed)
-	if abs(cmd_linear) < 0.01:
+	cmd_linear = clampf(float(msg.get("linear_x", 0.0)), -max_linear_speed, max_linear_speed)
+	cmd_angular = clampf(float(msg.get("angular_z", 0.0)), -max_angular_speed, max_angular_speed)
+	if absf(cmd_linear) < 0.01:
 		cmd_linear = 0.0
-	if abs(cmd_angular) < 0.01:
+	if absf(cmd_angular) < 0.01:
 		cmd_angular = 0.0
 
 func _physics_process(delta: float) -> void:
