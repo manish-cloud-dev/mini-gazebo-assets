@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<robot name="mini_diff_bot">
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.04"/>
+      <geometry>
+        <box size="0.62 0.44 0.14"/>
+      </geometry>
+      <material name="orange">
+        <color rgba="0.95 0.42 0.08 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.04"/>
+      <geometry>
+        <box size="0.64 0.46 0.18"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="8.5"/>
+    </inertial>
+  </link>
+
+  <link name="lidar_link">
+    <visual>
+      <origin xyz="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.06" length="0.05"/>
+      </geometry>
+      <material name="black">
+        <color rgba="0.1 0.12 0.16 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0.12 0 0.14"/>
+  </joint>
+</robot>
